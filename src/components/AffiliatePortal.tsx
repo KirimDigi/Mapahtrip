@@ -5988,13 +5988,13 @@ export const AffiliatePortal: React.FC<AffiliatePortalProps> = ({
                       }}
                     >
                       <span style={{ fontSize: '0.9rem' }}>🏆</span>
-                      <span>Top 1 Mitra: <strong>Rizky Muhammad E</strong></span>
+                      <span>Top 1 Mitra: <strong>{top1?.nama || 'Rizky Muhammad E'}</strong></span>
                       <span style={{ backgroundColor: '#B45309', color: '#FEF3C7', padding: '1px 6px', borderRadius: '999px', fontSize: '0.68rem', fontWeight: 800, marginLeft: '2px' }}>
-                        Rp 1.300.000
+                        {top1 ? formatRupiah(top1.nominal) : 'Rp 2.300.000'}
                       </span>
                     </div>
                     <h3 style={{ margin: '0 0 6px', fontSize: '1.05rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.35 }}>
-                      Lihat Peringkat &amp; Penghasilan Nyata 61 Mitra MapahTrip
+                      Lihat Peringkat &amp; Penghasilan Nyata {liveLeaderboard.length || 74} Mitra MapahTrip
                     </h3>
                     <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748B', maxWidth: '540px', lineHeight: 1.5 }}>
                       Data transparan dari rekapan resmi. Mitra aktif telah berhasil mengantongi jutaan rupiah dari komisi visa Jepang. Mulai sekarang dan raih posisi teratas!

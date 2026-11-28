@@ -17,8 +17,8 @@ export const REAL_AFFILIATE_LEADERBOARD: RealAffiliateItem[] = [
     rank: 1,
     code: "MPH458RI",
     nama: "Rizky Muhammad E",
-    nominal: 1500000,
-    totalVisaApproved: 15,
+    nominal: 2300000,
+    totalVisaApproved: 23,
     kategori: "Individu",
     isStaff: false,
     statusBadge: "Top Earner #1 👑"
