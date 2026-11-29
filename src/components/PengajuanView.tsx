@@ -519,14 +519,14 @@ export const PengajuanView: React.FC<PengajuanViewProps> = ({
     const isWaiver = (item.program || '').toLowerCase().includes('waiver');
     if (isWaiver) {
       return (
-        `*DOKUMEN WAIVER LENGKAP (SIAP DIPROSES)* 👑📑\n\n` +
-        `Dokumen digital e-Paspor telah lengkap & siap registrasi online JAVES:\n\n` +
+        `*DOKUMEN WAIVER DITERIMA (SIAP DITAGIH)* 👑📑\n\n` +
+        `Dokumen digital e-Paspor telah diterima & siap dikirimi tagihan:\n\n` +
         `• *ID:* *${item.noPengajuan || '-'}*\n` +
         `• *Nama:* ${item.namaPemohon}\n` +
         `• *Program:* ${item.program || 'Visa Waiver'} (${item.paket || 'Reguler'})\n` +
         `• *Paspor:* ${item.noPaspor || '-'}\n` +
         `• *WA:* ${item.noTelp || '-'}\n\n` +
-        `👉 Siap kirim tagihan & proses JAVES di Dashboard Owner:\n` +
+        `👉 Langkah berikutnya: Kirim Tagihan di Dashboard Owner:\n` +
         `🌐 https://mapahtrip.id/#owner`
       );
     }
@@ -568,18 +568,23 @@ export const PengajuanView: React.FC<PengajuanViewProps> = ({
   };
 
   const getPesanWAProses = (item: Pengajuan, dateStr: string) => {
+    const isWaiver = (item.program || '').toLowerCase().includes('waiver');
     return (
       `*PEMBERITAHUAN PENGAJUAN VISA DIPROSES - MAPAHTRIP* 🇯🇵📋\n\n` +
       `Halo Sdr/i *${item.namaPemohon}*,\n\n` +
-      `Berkas permohonan Visa Jepang Anda saat ini telah *RESMI DIAJUKAN DAN SEDANG DIPROSES* oleh Kedutaan Besar Jepang / JVAC. 🏛️\n\n` +
+      (isWaiver
+        ? `Permohonan Visa Waiver Jepang Anda saat ini telah *RESMI DIDAFTARKAN DAN SEDANG DIPROSES* di sistem resmi Kedutaan Besar Jepang (JAVES). 🏛️\n\n`
+        : `Berkas permohonan Visa Jepang Anda saat ini telah *RESMI DIAJUKAN DAN SEDANG DIPROSES* oleh Kedutaan Besar Jepang / JVAC. 🏛️\n\n`) +
       `📋 *Rincian Pengajuan:*\n` +
       `• No. Pengajuan: ${item.noPengajuan || '-'}\n` +
       `• Nama Pemohon: ${item.namaPemohon}\n` +
       `• No. Paspor: ${item.noPaspor}\n` +
       `• Program: ${item.program || 'Visa Jepang'}\n` +
       `• Tanggal Apply: ${dateStr}\n` +
-      `• Status: *Sedang Diproses Kedutaan / JVAC* ⏳\n\n` +
-      `Estimasi waktu pemrosesan kedutaan sekitar 6 hari kerja. Kami akan segera mengabarkan Anda kembali begitu visa telah selesai dan terbit.\n\n` +
+      `• Status: *Sedang Diproses Kedutaan* ⏳\n\n` +
+      (isWaiver
+        ? `Estimasi verifikasi kedutaan sekitar 2-3 hari kerja. Begitu selesai, sertifikat bebas visa resmi akan segera kami kirimkan dalam format PDF.\n\n`
+        : `Estimasi waktu pemrosesan kedutaan sekitar 6 hari kerja. Kami akan segera mengabarkan Anda kembali begitu visa telah selesai dan terbit.\n\n`) +
       `Terima kasih atas kepercayaannya bersama MapahTrip! 🌸\n\n` +
       `Salam hangat,\n` +
       `*Tim Operasional MapahTrip*\n` +
@@ -588,18 +593,21 @@ export const PengajuanView: React.FC<PengajuanViewProps> = ({
   };
 
   const getPesanWASelesai = (item: Pengajuan, dateStr: string) => {
+    const isWaiver = (item.program || '').toLowerCase().includes('waiver');
     return (
       `*PEMBERITAHUAN VISA JEPANG SELESAI - MAPAHTRIP* 🇯🇵✨\n\n` +
       `Halo Sdr/i *${item.namaPemohon}*,\n\n` +
-      `Kabar gembira! Pengajuan Visa Jepang Anda telah *SELESAI* diproses oleh Kedutaan / JVAC dan visa telah resmi terbit. ✅\n\n` +
+      `Kabar gembira! Pengajuan ${isWaiver ? 'Visa Waiver' : 'Visa Jepang'} Anda telah *SELESAI* diproses oleh Kedutaan dan telah resmi terbit. ✅\n\n` +
       `📋 *Rincian Pengajuan:*\n` +
       `• No. Pengajuan: ${item.noPengajuan || '-'}\n` +
       `• Nama Pemohon: ${item.namaPemohon}\n` +
       `• No. Paspor: ${item.noPaspor}\n` +
       `• Program: ${item.program || 'Visa Jepang'}\n` +
       `• Tanggal Selesai: ${dateStr}\n` +
-      `• Status: *SELESAI (Visa Terbit)*\n\n` +
-      `📦 Paspor fisik dan stiker visa Anda sudah siap. Informasi penyerahan langsung atau nomor resi pengiriman akan kami informasikan lebih lanjut.\n\n` +
+      `• Status: *SELESAI (${isWaiver ? 'Sertifikat Terbit' : 'Visa Terbit'})* 🌸\n\n` +
+      (isWaiver
+        ? `📄 Sertifikat digital bebas visa (Visa Waiver) Anda telah resmi disetujui oleh Kedutaan Jepang. File sertifikat PDF akan kami kirimkan ke chat ini. 🙏\n\n`
+        : `📦 Paspor fisik dan stiker visa Anda sudah siap. Informasi penyerahan langsung atau nomor resi pengiriman akan kami informasikan lebih lanjut.\n\n`) +
       `Terima kasih telah mempercayakan pengurusan visa Anda kepada MapahTrip! 🌸\n\n` +
       `Salam hangat,\n` +
       `*Tim Operasional MapahTrip*\n` +
@@ -771,7 +779,7 @@ export const PengajuanView: React.FC<PengajuanViewProps> = ({
               `• No. WhatsApp : ${noWa}\n\n` +
               `Setelah Anda klik OK:\n` +
               `1. Status dokumen ditandai "Diterima / Lengkap".\n` +
-              `2. Sistem otomatis memperbarui status agar siap diproses registrasi online JAVES oleh Owner.\n\n` +
+              `2. Status siap kirim tagihan (Owner dapat langsung mengirimkan invoice tagihan resmi ke customer).\n\n` +
               `Apakah Anda yakin dokumen digital pemohon sudah lengkap?`
             : `📦 KONFIRMASI PENERIMAAN BERKAS FISIK (TAHAP 1)\n\n` +
               `Tandai bahwa paspor & dokumen fisik telah TIBA di kantor konsulat:\n` +
@@ -1084,7 +1092,7 @@ export const PengajuanView: React.FC<PengajuanViewProps> = ({
               ? `✅ STATUS DOKUMEN DITERIMA!\n\n` +
                 `Pengajuan Visa Waiver atas nama "${item.namaPemohon}" telah ditandai DOKUMEN LENGKAP.\n\n` +
                 `👑 Notifikasi kesiapan dokumen telah BERHASIL TERKIRIM ke WhatsApp Owner MapahTrip.\n\n` +
-                `ℹ️ Rincian tagihan resmi & proses JAVES dapat Anda lanjutkan melalui tombol [💳 Kirim Tagihan].`
+                `ℹ️ Langkah selanjutnya: Silakan klik tombol [💳 Kirim Tagihan] untuk mengirimkan invoice dan rekening pembayaran ke customer.`
               : `✅ STATUS BERKAS SAMPAI!\n\n` +
                 `Pengajuan atas nama "${item.namaPemohon}" telah ditandai BERKAS SAMPAI.\n\n` +
                 `👑 Notifikasi laporan berkas tiba telah BERHASIL TERKIRIM ke WhatsApp Owner MapahTrip.\n\n` +
