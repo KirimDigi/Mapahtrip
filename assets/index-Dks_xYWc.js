@@ -853,16 +853,12 @@ Terima kasih telah mendaftar layanan *Visa Waiver Jepang* di *MapahTrip*.
 • Nama: ${f}
 • No. Paspor: ${m}
 • Program: ${o} (${ae})
-• Status: *Menunggu Pengiriman Dokumen*
+• Status: *Menunggu Dihubungi Tim Pusat*
 
-📁 *Dokumen yang Diperlukan (Cukup kirim foto via WA ini):*
-1. *Foto e-Paspor* (Halaman identitas harus jelas, tidak silau/terpotong)
-2. *Foto KTP*
+Tim kami akan segera menghubungi WhatsApp Kakak secara langsung untuk memandu dokumen persyaratan yang diperlukan. Mohon ditunggu ya Kak. 🙏
 
-Silakan langsung balas chat ini dengan mengirimkan foto dokumen di atas ya Kak. Rincian tagihan resmi & instruksi pembayaran akan kami kirimkan setelah dokumen dicek oleh tim. 🙏
-
-Terima kasih! ✨
-*Tim MapahTrip*`:`Halo Kak *${f}*! 👋🇯🇵
+Terima kasih atas kepercayaannya bersama MapahTrip! 🌸
+*Tim Operasional MapahTrip*`:`Halo Kak *${f}*! 👋🇯🇵
 
 Terima kasih telah mendaftar layanan pengajuan visa Jepang di *Mapah Trip*. ✨
 
