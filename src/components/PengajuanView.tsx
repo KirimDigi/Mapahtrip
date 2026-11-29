@@ -513,9 +513,23 @@ export const PengajuanView: React.FC<PengajuanViewProps> = ({
     window.open(`https://api.whatsapp.com/send?phone=${finalPhone}&text=${encodeURIComponent(pesanWA)}`, '_blank');
   };
 
-  // Notifikasi 1: Laporan Berkas Fisik Tiba di Kantor (HANYA dikirimkan ke OWNER saat tombol Sampai diklik)
+  // Notifikasi 1: Laporan Berkas Tiba di Kantor (HANYA dikirimkan ke OWNER saat tombol Sampai diklik)
   // Dibuat singkat & to-the-point agar Owner cepat membaca status & langsung siap nagih
   const getPesanWASampai = (item: Pengajuan, _dateStr: string) => {
+    const isWaiver = (item.program || '').toLowerCase().includes('waiver');
+    if (isWaiver) {
+      return (
+        `*DOKUMEN WAIVER LENGKAP (SIAP DIPROSES)* 👑📑\n\n` +
+        `Dokumen digital e-Paspor telah lengkap & siap registrasi online JAVES:\n\n` +
+        `• *ID:* *${item.noPengajuan || '-'}*\n` +
+        `• *Nama:* ${item.namaPemohon}\n` +
+        `• *Program:* ${item.program || 'Visa Waiver'} (${item.paket || 'Reguler'})\n` +
+        `• *Paspor:* ${item.noPaspor || '-'}\n` +
+        `• *WA:* ${item.noTelp || '-'}\n\n` +
+        `👉 Siap kirim tagihan & proses JAVES di Dashboard Owner:\n` +
+        `🌐 https://mapahtrip.id/#owner`
+      );
+    }
     return (
       `*BERKAS SAMPAI (SIAP DITAGIH)* 👑📑\n\n` +
       `Berkas fisik tiba di kantor & telah dicek Staf PIC:\n\n` +
@@ -532,10 +546,13 @@ export const PengajuanView: React.FC<PengajuanViewProps> = ({
   // Notifikasi 2: Invoice & Tagihan Resmi (Dikirimkan oleh OWNER via tombol "Kirim Tagihan")
   // Format ringkas, bersih, dan to-the-point agar pemohon langsung paham rincian pembayaran
   const getPesanWATagihanResmi = (item: Pengajuan, nominalTagihan: number) => {
+    const isWaiver = (item.program || '').toLowerCase().includes('waiver');
     return (
       `*INVOICE & TAGIHAN VISA JEPANG - MAPAHTRIP* 🇯🇵💳\n\n` +
       `Halo Kak *${item.namaPemohon}*,\n` +
-      `Dokumen fisik Anda telah tiba di kantor kami dan selesai diverifikasi. ✅\n\n` +
+      (isWaiver
+        ? `Dokumen pengajuan Visa Waiver Anda telah kami terima dan selesai diverifikasi. ✅\n\n`
+        : `Dokumen fisik Anda telah tiba di kantor kami dan selesai diverifikasi. ✅\n\n`) +
       `📋 *Rincian Pengajuan:*\n` +
       `• ID: *${item.noPengajuan || '-'}*\n` +
       `• Program: ${item.program || 'Visa Jepang'} (${item.paket || 'Reguler'})\n` +
@@ -544,7 +561,7 @@ export const PengajuanView: React.FC<PengajuanViewProps> = ({
       `*Bank BTN (Bank Tabungan Negara)*\n` +
       `No. Rekening: *1190-0150-0015-870*\n` +
       `A/N: *Tokyo Asia Connection*\n\n` +
-      `Mohon balas chat ini dengan melampirkan *foto bukti transfer* agar pembayaran langsung diverifikasi dan berkas segera diserahkan ke Konsulat / JVAC. 🙏\n\n` +
+      `Mohon balas chat ini dengan melampirkan *foto bukti transfer* agar pembayaran langsung diverifikasi dan pengajuan segera diproses. 🙏\n\n` +
       `Terima kasih! 🌸\n` +
       `*MapahTrip*`
     );
@@ -731,8 +748,11 @@ export const PengajuanView: React.FC<PengajuanViewProps> = ({
           return;
         }
 
+        const isWaiver = (item.program || '').toLowerCase().includes('waiver');
         const confirmBatal = window.confirm(
-          `⚠️ Batalkan Status Berkas Sampai?\n\nApakah Anda yakin ingin membatalkan status berkas fisik sampai untuk pengajuan atas nama "${item.namaPemohon}"?`
+          isWaiver
+            ? `⚠️ Batalkan Status Dokumen Diterima?\n\nApakah Anda yakin ingin membatalkan status dokumen digital diterima untuk pengajuan atas nama "${item.namaPemohon}"?`
+            : `⚠️ Batalkan Status Berkas Sampai?\n\nApakah Anda yakin ingin membatalkan status berkas fisik sampai untuk pengajuan atas nama "${item.namaPemohon}"?`
         );
         if (!confirmBatal) return;
         newStages.tglSampai = '';
@@ -740,18 +760,29 @@ export const PengajuanView: React.FC<PengajuanViewProps> = ({
           newStatus = 'Menunggu Verifikasi';
         }
       } else {
+        const isWaiver = (item.program || '').toLowerCase().includes('waiver');
         const noWa = item.noTelp && item.noTelp.trim() ? item.noTelp.trim() : 'Nomor belum tersedia';
         const konfirmasi = window.confirm(
-          `📦 KONFIRMASI PENERIMAAN BERKAS FISIK (TAHAP 1)\n\n` +
-          `Tandai bahwa paspor & dokumen fisik telah TIBA di kantor konsulat:\n` +
-          `• Nama Pemohon : ${item.namaPemohon}\n` +
-          `• No. Paspor   : ${item.noPaspor}\n` +
-          `• No. WhatsApp : ${noWa}\n\n` +
-          `Setelah Anda klik OK:\n` +
-          `1. Status berkas ditandai "Sampai".\n` +
-          `2. Sistem otomatis mengirimkan laporan berkas tiba ke WhatsApp OWNER MapahTrip agar Owner mengetahui berkas sudah sampai dan Owner yang akan menerbitkan/mengirimkan tagihan resmi ke customer.\n\n` +
-          `(Catatan: Customer tidak menerima WA sekarang; customer akan menerima WA konfirmasi berkas tiba beserta invoice resmi saat Owner mengirim tagihan).\n\n` +
-          `Apakah Anda yakin berkas fisik sudah tiba di kantor?`
+          isWaiver
+            ? `📄 KONFIRMASI DOKUMEN DIGITAL DITERIMA (TAHAP 1)\n\n` +
+              `Tandai bahwa dokumen foto e-Paspor/KTP telah DITERIMA & LENGKAP:\n` +
+              `• Nama Pemohon : ${item.namaPemohon}\n` +
+              `• No. Paspor   : ${item.noPaspor}\n` +
+              `• No. WhatsApp : ${noWa}\n\n` +
+              `Setelah Anda klik OK:\n` +
+              `1. Status dokumen ditandai "Diterima / Lengkap".\n` +
+              `2. Sistem otomatis memperbarui status agar siap diproses registrasi online JAVES oleh Owner.\n\n` +
+              `Apakah Anda yakin dokumen digital pemohon sudah lengkap?`
+            : `📦 KONFIRMASI PENERIMAAN BERKAS FISIK (TAHAP 1)\n\n` +
+              `Tandai bahwa paspor & dokumen fisik telah TIBA di kantor konsulat:\n` +
+              `• Nama Pemohon : ${item.namaPemohon}\n` +
+              `• No. Paspor   : ${item.noPaspor}\n` +
+              `• No. WhatsApp : ${noWa}\n\n` +
+              `Setelah Anda klik OK:\n` +
+              `1. Status berkas ditandai "Sampai".\n` +
+              `2. Sistem otomatis mengirimkan laporan berkas tiba ke WhatsApp OWNER MapahTrip agar Owner mengetahui berkas sudah sampai dan Owner yang akan menerbitkan/mengirimkan tagihan resmi ke customer.\n\n` +
+              `(Catatan: Customer tidak menerima WA sekarang; customer akan menerima WA konfirmasi berkas tiba beserta invoice resmi saat Owner mengirim tagihan).\n\n` +
+              `Apakah Anda yakin berkas fisik sudah tiba di kantor?`
         );
         if (!konfirmasi) return;
 
@@ -1040,31 +1071,46 @@ export const PengajuanView: React.FC<PengajuanViewProps> = ({
       }
 
       if (isOwnerNotifyActive && ownerWa && ownerWa.trim()) {
+        const isWaiver = (item.program || '').toLowerCase().includes('waiver');
         const pesanWASampaiOwner = getPesanWASampai(item, today);
         const waRes = await kirimPesanWA(ownerWa.trim(), pesanWASampaiOwner, {
           namaPemohon: 'Owner MapahTrip',
-          tahap: 'Laporan Berkas Sampai',
+          tahap: isWaiver ? 'Dokumen Waiver Siap' : 'Laporan Berkas Sampai',
         });
 
         if (waRes && waRes.success) {
           alert(
-            `✅ STATUS BERKAS SAMPAI!\n\n` +
-            `Pengajuan atas nama "${item.namaPemohon}" telah ditandai BERKAS SAMPAI.\n\n` +
-            `👑 Notifikasi laporan berkas tiba telah BERHASIL TERKIRIM ke WhatsApp Owner MapahTrip.\n\n` +
-            `ℹ️ Customer belum ditagih. Notifikasi berkas tiba beserta rincian tagihan resmi akan dikirimkan ke customer saat Owner mengklik tombol [💳 Kirim Tagihan].`
+            isWaiver
+              ? `✅ STATUS DOKUMEN DITERIMA!\n\n` +
+                `Pengajuan Visa Waiver atas nama "${item.namaPemohon}" telah ditandai DOKUMEN LENGKAP.\n\n` +
+                `👑 Notifikasi kesiapan dokumen telah BERHASIL TERKIRIM ke WhatsApp Owner MapahTrip.\n\n` +
+                `ℹ️ Rincian tagihan resmi & proses JAVES dapat Anda lanjutkan melalui tombol [💳 Kirim Tagihan].`
+              : `✅ STATUS BERKAS SAMPAI!\n\n` +
+                `Pengajuan atas nama "${item.namaPemohon}" telah ditandai BERKAS SAMPAI.\n\n` +
+                `👑 Notifikasi laporan berkas tiba telah BERHASIL TERKIRIM ke WhatsApp Owner MapahTrip.\n\n` +
+                `ℹ️ Customer belum ditagih. Notifikasi berkas tiba beserta rincian tagihan resmi akan dikirimkan ke customer saat Owner mengklik tombol [💳 Kirim Tagihan].`
           );
         } else {
           alert(
-            `✅ STATUS BERKAS SAMPAI TERSIMPAN!\n\n` +
-            `Pengajuan atas nama "${item.namaPemohon}" telah ditandai BERKAS SAMPAI.\n\n` +
-            `⏳ Laporan berkas tiba ke Owner disimpan di antrean outbox (menunggu gateway online).`
+            isWaiver
+              ? `✅ STATUS DOKUMEN DITERIMA TERSIMPAN!\n\n` +
+                `Pengajuan Visa Waiver atas nama "${item.namaPemohon}" telah ditandai DOKUMEN LENGKAP.\n\n` +
+                `⏳ Laporan kesiapan dokumen ke Owner disimpan di antrean outbox (menunggu gateway online).`
+              : `✅ STATUS BERKAS SAMPAI TERSIMPAN!\n\n` +
+                `Pengajuan atas nama "${item.namaPemohon}" telah ditandai BERKAS SAMPAI.\n\n` +
+                `⏳ Laporan berkas tiba ke Owner disimpan di antrean outbox (menunggu gateway online).`
           );
         }
       } else {
+        const isWaiver = (item.program || '').toLowerCase().includes('waiver');
         alert(
-          `✅ STATUS BERKAS SAMPAI!\n\n` +
-          `Pengajuan atas nama "${item.namaPemohon}" telah ditandai BERKAS SAMPAI.\n\n` +
-          `Customer akan menerima konfirmasi berkas tiba beserta invoice saat Owner mengklik tombol [💳 Kirim Tagihan].`
+          isWaiver
+            ? `✅ STATUS DOKUMEN DITERIMA!\n\n` +
+              `Pengajuan Visa Waiver atas nama "${item.namaPemohon}" telah ditandai DOKUMEN LENGKAP.\n\n` +
+              `Rincian tagihan resmi dapat dikirimkan melalui tombol [💳 Kirim Tagihan].`
+            : `✅ STATUS BERKAS SAMPAI!\n\n` +
+              `Pengajuan atas nama "${item.namaPemohon}" telah ditandai BERKAS SAMPAI.\n\n` +
+              `Customer akan menerima konfirmasi berkas tiba beserta invoice saat Owner mengklik tombol [💳 Kirim Tagihan].`
         );
       }
     } else if (shouldSendWAProses) {
