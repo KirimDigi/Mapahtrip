@@ -313,24 +313,43 @@ export const WAGatewayIndicator: React.FC = () => {
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '4px' }}>
-                      <div>
-                        <span style={{ fontWeight: 800, fontSize: '0.80rem', color: '#0F172A' }}>
-                          {item.namaPemohon}
-                        </span>
-                        <span
-                          style={{
-                            marginLeft: '6px',
-                            backgroundColor: '#EFF6FF',
-                            color: '#1D4ED8',
-                            padding: '1px 6px',
-                            borderRadius: '4px',
-                            fontSize: '0.64rem',
-                            fontWeight: 700,
-                          }}
-                        >
-                          Tahap {item.tahap}
-                        </span>
-                      </div>
+                      {(() => {
+                        let displayName = item.namaPemohon;
+                        let displayTahap = item.tahap;
+                        if (!displayName || displayName === 'Customer') {
+                          const haloStaff = (item.isiPesan || '').match(/Halo Kak \*([^*]+)\*/i);
+                          const haloCust = (item.isiPesan || '').match(/Halo Sdr\/i \*([^*]+)\*/i);
+                          const pemohonMatch = (item.isiPesan || '').match(/Nama Pemohon[:\s*]+([^\n*]+)/i);
+                          if (haloStaff) {
+                            displayName = `${haloStaff[1].trim()} (Staf PIC)`;
+                            displayTahap = 'Notif Staf (Lunas)';
+                          } else if (haloCust) {
+                            displayName = haloCust[1].trim();
+                          } else if (pemohonMatch) {
+                            displayName = pemohonMatch[1].trim();
+                          }
+                        }
+                        return (
+                          <div>
+                            <span style={{ fontWeight: 800, fontSize: '0.80rem', color: '#0F172A' }}>
+                              {displayName}
+                            </span>
+                            <span
+                              style={{
+                                marginLeft: '6px',
+                                backgroundColor: '#EFF6FF',
+                                color: '#1D4ED8',
+                                padding: '1px 6px',
+                                borderRadius: '4px',
+                                fontSize: '0.64rem',
+                                fontWeight: 700,
+                              }}
+                            >
+                              Tahap {displayTahap}
+                            </span>
+                          </div>
+                        );
+                      })()}
                       <span style={{ fontSize: '0.64rem', color: '#64748B', fontWeight: 600 }}>
                         {formatDisplayCreatedAt(item.createdAt)}
                       </span>

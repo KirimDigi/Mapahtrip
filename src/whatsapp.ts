@@ -193,12 +193,39 @@ export function addToWAOutbox(
     return existing;
   }
 
+  // Deteksi nama penerima dari isi pesan jika meta kosong atau generic
+  let targetNama = (meta?.namaPemohon || '').trim();
+  let targetTahap = (meta?.tahap || '').trim();
+
+  if (!targetNama || targetNama === 'Customer') {
+    const haloStaffMatch = cleanPesan.match(/Halo Kak \*([^*]+)\*/i);
+    const haloCustMatch = cleanPesan.match(/Halo Sdr\/i \*([^*]+)\*/i);
+    const pemohonMatch = cleanPesan.match(/Nama Pemohon[:\s*]+([^\n*]+)/i);
+    if (haloStaffMatch) {
+      targetNama = `${haloStaffMatch[1].trim()} (Staf PIC)`;
+    } else if (haloCustMatch) {
+      targetNama = haloCustMatch[1].trim();
+    } else if (pemohonMatch) {
+      targetNama = pemohonMatch[1].trim();
+    } else {
+      targetNama = 'Customer';
+    }
+  }
+
+  if (!targetTahap || targetTahap === 'Notifikasi') {
+    if (cleanPesan.includes('PEMBAYARAN LUNAS') || cleanPesan.includes('VERIFIKASI LUNAS')) {
+      targetTahap = targetNama.includes('Staf') ? 'Notif Staf (Lunas)' : 'Lunas';
+    } else {
+      targetTahap = 'Notifikasi';
+    }
+  }
+
   const newItem: WAOutboxItem = {
     id: `outbox-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
     nomorTujuan: cleanTarget,
     isiPesan: cleanPesan,
-    namaPemohon: meta?.namaPemohon || 'Customer',
-    tahap: meta?.tahap || 'Notifikasi',
+    namaPemohon: targetNama,
+    tahap: targetTahap,
     createdAt: `${dateStr} ${timeStr}`,
     retryCount: 0,
     lastError: meta?.error || 'Gateway Connecting / Offline',

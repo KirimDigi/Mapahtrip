@@ -60,7 +60,10 @@ Halo Kak *${assignedStaff.nama}*, biaya visa pemohon telah diverifikasi LUNAS:
 
 👉 Silakan cetak berkas & jadwalkan submit JVAC/Konsulat.`;
 
-    await kirimPesanWA(assignedStaff.noWa.trim(), pesanWAStaff);
+    await kirimPesanWA(assignedStaff.noWa.trim(), pesanWAStaff, {
+      namaPemohon: `${assignedStaff.nama} (Staf PIC)`,
+      tahap: 'Notif Staf (Lunas)',
+    });
     console.log(`[WA Gateway] Notifikasi pembayaran lunas terkirim ke PIC ${assignedStaff.nama} (${assignedStaff.noWa})`);
   } catch (err) {
     console.warn('Gagal mengirim notifikasi lunas ke staf PIC:', err);
@@ -109,7 +112,10 @@ Salam hangat,
 Website: https://mapahtrip.id`;
 
   try {
-    await kirimPesanWA(item.noTelp.trim(), pesanWACustomer);
+    await kirimPesanWA(item.noTelp.trim(), pesanWACustomer, {
+      namaPemohon: item.namaPemohon,
+      tahap: 'Pembayaran Lunas',
+    });
     console.log(`[WA Gateway] Notifikasi pembayaran lunas terkirim ke customer ${item.namaPemohon} (${item.noTelp})`);
   } catch (err) {
     console.warn('Gagal mengirim notifikasi lunas ke customer:', err);
