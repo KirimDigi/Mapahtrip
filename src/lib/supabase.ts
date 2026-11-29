@@ -184,7 +184,7 @@ export function mapDBToPengajuan(db: PengajuanVisaDB): Pengajuan {
     return trimmed;
   };
 
-  const rawTglMasuk = normalizeDate(db.tgl_sampai) || (found ? normalizeDate(found.tglBerkasMasuk) : '');
+  const rawTglMasuk = normalizeDate(db.tgl_sampai) || (isHistoricalRow && found ? normalizeDate(found.tglBerkasMasuk) : '') || (db.created_at ? normalizeDate(db.created_at) : '') || (found ? normalizeDate(found.tglBerkasMasuk) : '');
   const rawTglApply = normalizeDate(db.tgl_proses) || (found ? normalizeDate(found.tglApply) : '');
   const rawTglSelesai = normalizeDate(db.tgl_selesai) || (found ? normalizeDate(found.tglSelesai || found.tglEstimasiSelesai) : '');
   const rawTglKirim = normalizeDate(db.tgl_kirim) || (found ? normalizeDate(found.tglKirim) : '');
