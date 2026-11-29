@@ -1814,24 +1814,15 @@ Terima kasih atas kerja sama dan pengertiannya. Tetap semangat merekomendasikan 
     const current = item.statusPembayaran || 'Lunas';
     const nextStatus = current === 'Menunggu Pembayaran' ? 'Lunas' : 'Menunggu Pembayaran';
 
-    let nominalFinal = item.dibayarPemohon || 0;
+    const nominalFinal = item.dibayarPemohon || 0;
     if (nextStatus === 'Lunas') {
-      const defaultNominal = nominalFinal > 0 ? String(nominalFinal) : '';
-      const input = window.prompt(
-        `✅ KONFIRMASI PEMBAYARAN LUNAS: ${item.namaPemohon}\n\n` +
-        `Total Tagihan Resmi Terkirim: ${formatRupiah(nominalFinal)}\n\n` +
-        `• Jika customer transfer PAS sesuai tagihan, cukup tekan [OK / Enter].\n` +
-        `• Jika nominal yang diterima BERBEDA (misal ada potongan / biaya tambahan), silakan sesuaikan angkanya di bawah:`,
-        defaultNominal
+      const konfirm = window.confirm(
+        `Konfirmasi ubah status pembayaran menjadi LUNAS untuk ${item.namaPemohon}?\n\nNominal: ${formatRupiah(nominalFinal)}`
       );
-      if (input === null) return; // Owner membatalkan
-      const parsed = parseInt(input.replace(/[^0-9]/g, ''), 10);
-      if (!isNaN(parsed) && parsed > 0) {
-        nominalFinal = parsed;
-      }
+      if (!konfirm) return;
     } else {
       const konfirm = window.confirm(
-        `Ubah status pembayaran ${item.namaPemohon} menjadi "Menunggu Pembayaran"?`
+        `Ubah status pembayaran ${item.namaPemohon} kembali menjadi "Belum Lunas"?`
       );
       if (!konfirm) return;
     }
