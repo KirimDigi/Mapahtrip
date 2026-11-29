@@ -4792,64 +4792,66 @@ ${finalRefCode && finalRefCode.toUpperCase() !== 'MAPAHTRIP' ? `• *Mitra:* ${f
                         </div>
                       )}
 
-                      {/* Kode Referral Mitra */}
-                      <div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                          <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569' }}>
-                            Kode Referral Mitra
-                          </label>
-                          <span style={{ fontSize: '0.7rem', color: '#64748B' }}>
-                            Default: <strong>MAPAHTRIP</strong>
-                          </span>
-                        </div>
-                        <div
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                            padding: '8px 12px',
-                            borderRadius: '10px',
-                            border: '1px solid #CBD5E1',
-                            backgroundColor: '#F8FAFC',
-                          }}
-                        >
-                          <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#005BB5' }}>
-                            loyalty
-                          </span>
-                          <input
-                            type="text"
-                            value={customerRefCode}
-                            onChange={(e) => {
-                              const val = e.target.value.toUpperCase();
-                              setCustomerRefCode(val);
-                              localStorage.setItem('mapahtrip_customer_ref', val);
-                            }}
-                            placeholder="MAPAHTRIP atau Kode Mitra Anda"
+                      {/* Kode Referral Mitra (Khusus Visa Non-Waiver) */}
+                      {!isWaiverProgram && (
+                        <div>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                            <label style={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569' }}>
+                              Kode Referral Mitra
+                            </label>
+                            <span style={{ fontSize: '0.7rem', color: '#64748B' }}>
+                              Default: <strong>MAPAHTRIP</strong>
+                            </span>
+                          </div>
+                          <div
                             style={{
-                              border: 'none',
-                              outline: 'none',
-                              width: '100%',
-                              fontSize: '0.85rem',
-                              fontWeight: 700,
-                              color: '#0F172A',
-                              backgroundColor: 'transparent',
-                              textTransform: 'uppercase',
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '8px',
+                              padding: '8px 12px',
+                              borderRadius: '10px',
+                              border: '1px solid #CBD5E1',
+                              backgroundColor: '#F8FAFC',
                             }}
-                          />
-                          {customerRefCode && (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setCustomerRefCode('');
-                                localStorage.removeItem('mapahtrip_customer_ref');
+                          >
+                            <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#005BB5' }}>
+                              loyalty
+                            </span>
+                            <input
+                              type="text"
+                              value={customerRefCode}
+                              onChange={(e) => {
+                                const val = e.target.value.toUpperCase();
+                                setCustomerRefCode(val);
+                                localStorage.setItem('mapahtrip_customer_ref', val);
                               }}
-                              style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#94A3B8', padding: 0 }}
-                            >
-                              ✕
-                            </button>
-                          )}
+                              placeholder="MAPAHTRIP atau Kode Mitra Anda"
+                              style={{
+                                border: 'none',
+                                outline: 'none',
+                                width: '100%',
+                                fontSize: '0.85rem',
+                                fontWeight: 700,
+                                color: '#0F172A',
+                                backgroundColor: 'transparent',
+                                textTransform: 'uppercase',
+                              }}
+                            />
+                            {customerRefCode && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setCustomerRefCode('');
+                                  localStorage.removeItem('mapahtrip_customer_ref');
+                                }}
+                                style={{ border: 'none', background: 'none', cursor: 'pointer', color: '#94A3B8', padding: 0 }}
+                              >
+                                ✕
+                              </button>
+                            )}
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                   </div>
 
