@@ -533,9 +533,11 @@ export function getVisaPrice(visaTitle?: string, paket: string = 'Reguler', kons
   const cleanTitle = visaTitle.toLowerCase().trim();
   const p = (paket || 'Reguler').toLowerCase().trim();
 
-  // 1. Japan e-Visa / Waiver (Flat 200rb, online)
+  // 1. Japan e-Visa / Waiver (Flat semua wilayah, mengambil dinamis dari pengaturan tarif)
   if (cleanTitle.includes('waiver') || cleanTitle.includes('evisa') || cleanTitle.includes('e-visa')) {
-    return 200000;
+    const list = getVisaPricingList();
+    const waiverItem = list.find((v) => v.id === 'evisa-waiver' || (v.title || '').toLowerCase().includes('waiver'));
+    return waiverItem?.priceJakarta ?? waiverItem?.regulerPrice ?? 200000;
   }
 
   // 2. Cari dari daftar harga per visa
