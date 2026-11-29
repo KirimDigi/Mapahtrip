@@ -58,6 +58,7 @@ export interface Pengajuan {
   berkas: BerkasChecklist;
   catatan?: string;
   alasanPenolakan?: string;
+  createdAt?: string;
   fotoBase64?: string;
   fotoSizeKB?: number;
   fotoUrl?: string;

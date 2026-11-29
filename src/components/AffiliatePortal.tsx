@@ -5306,7 +5306,7 @@ export const AffiliatePortal: React.FC<AffiliatePortalProps> = ({
                           <td style={{ padding: '10px 10px', whiteSpace: 'nowrap' }}>
                             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.78rem', color: '#334155', fontWeight: 600 }}>
                               <span className="material-symbols-outlined" style={{ fontSize: '15px', color: '#64748B' }}>calendar_today</span>
-                              <span>{formatTanggalIndo((item.tglBerkasMasuk && item.tglBerkasMasuk !== '-') ? item.tglBerkasMasuk : ((item.tglApply && item.tglApply !== '-') ? item.tglApply : new Date().toISOString().split('T')[0]))}</span>
+                              <span>{formatTanggalIndo(item.createdAt || ((item.tglBerkasMasuk && item.tglBerkasMasuk !== '-') ? item.tglBerkasMasuk : ((item.tglApply && item.tglApply !== '-') ? item.tglApply : new Date().toISOString().split('T')[0])))}</span>
                             </div>
                           </td>
 

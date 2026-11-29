@@ -184,7 +184,7 @@ export function mapDBToPengajuan(db: PengajuanVisaDB): Pengajuan {
     return trimmed;
   };
 
-  const rawTglMasuk = normalizeDate(db.tgl_sampai) || (isHistoricalRow && found ? normalizeDate(found.tglBerkasMasuk) : '') || (db.created_at ? normalizeDate(db.created_at) : '') || (found ? normalizeDate(found.tglBerkasMasuk) : '');
+  const rawTglMasuk = normalizeDate(db.tgl_sampai) || (isHistoricalRow && found ? normalizeDate(found.tglBerkasMasuk) : '');
   const rawTglApply = normalizeDate(db.tgl_proses) || (found ? normalizeDate(found.tglApply) : '');
   const rawTglSelesai = normalizeDate(db.tgl_selesai) || (found ? normalizeDate(found.tglSelesai || found.tglEstimasiSelesai) : '');
   const rawTglKirim = normalizeDate(db.tgl_kirim) || (found ? normalizeDate(found.tglKirim) : '');
@@ -256,6 +256,7 @@ export function mapDBToPengajuan(db: PengajuanVisaDB): Pengajuan {
     feeBersih: fee,
     referralFee: referralFeeData !== undefined ? referralFeeData : ref,
     staffFee: staffFeeResolved,
+    createdAt: db.created_at ? normalizeDate(db.created_at) : (found?.createdAt || undefined),
     staffPayoutStatus: (staffPayoutStatusData as any) || (found as any)?.staffPayoutStatus || (hasHistoricalStaffPayout ? 'Berhasil Ditransfer' : undefined),
     staffPayoutTanggal: staffPayoutTanggalData || (found as any)?.staffPayoutTanggal || (hasHistoricalStaffPayout ? (rawTglSelesai || rawTglMasuk || '2026-09-30') : undefined),
     staffPayoutNoRef: staffPayoutNoRefData || (found as any)?.staffPayoutNoRef || (hasHistoricalStaffPayout ? `TRX-LEGACY-MT-${String(db.no_urut || db.id).padStart(4, '0')}` : undefined),
