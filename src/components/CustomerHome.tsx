@@ -1267,43 +1267,23 @@ Saya ingin konfirmasi pendaftaran saya. Mohon arahan dan alamat tujuan pengirima
     const waMessage = isWaiver ?
 `Halo Kak *${namaPendaftar}*! 👋🇯🇵
 
-Terima kasih telah mendaftar layanan pengurusan *Visa Waiver Jepang* di *Mapah Trip*. ✨
-
-Pendaftaran Kakak telah kami terima dengan detail:
+Terima kasih telah mendaftar layanan *Visa Waiver Jepang* di *MapahTrip*.
 
 📋 *Detail Pendaftaran:*
-• *Program Visa:* ${programVisa}
-• *Pilihan Paket:* Paket ${formPaket}
-• *Biaya Layanan:* *${formatRupiah(visaNominal)}*
-• *Jalur Pengurusan:* Layanan Khusus MapahTrip (Tanpa Kirim Paspor Fisik)
-• *Domisili KTP:* ${finalDomisili}
-• *No. Paspor:* ${noPasporText}
-• *Kode Referral:* ${finalRefCode}
-• *ID Pendaftaran:* *${idPendaftaran}*
+• ID Pendaftaran: *${idPendaftaran}*
+• Nama: ${namaPendaftar}
+• No. Paspor: ${noPasporText}
+• Program: ${programVisa} (${formPaket})
+• Status: *Menunggu Pengiriman Dokumen*
 
-📌 *Status:* Menunggu Verifikasi Dokumen Tim Pusat
+📁 *Dokumen yang Diperlukan (Cukup kirim foto via WA ini):*
+1. *Foto e-Paspor* (Halaman identitas harus jelas, tidak silau/terpotong)
+2. *Foto KTP*
 
-━━━━━━━━━━━━━━━━━━━━
-📍 *PANDUAN PROSES SELANJUTNYA:*
-━━━━━━━━━━━━━━━━━━━━
-Kakak *tidak perlu repot antre ke kedutaan atau mengirim paspor fisik*:
+Silakan langsung balas chat ini dengan mengirimkan foto dokumen di atas ya Kak. Rincian tagihan resmi & instruksi pembayaran akan kami kirimkan setelah dokumen dicek oleh tim. 🙏
 
-1️⃣ *Pemeriksaan & Verifikasi Dokumen oleh Tim MapahTrip*
-Tim konsultan kami akan segera menghubungi WhatsApp Kakak untuk pengecekan data dan verifikasi kelayakan paspor elektronik (e-paspor) Kakak.
-
-2️⃣ *Proses Registrasi Resmi ke Kedutaan*
-Seluruh administrasi dan registrasi resmi ke pihak Kedutaan Jepang akan ditangani langsung dari awal sampai tuntas oleh tim ahli MapahTrip.
-
-3️⃣ *Penyerahan Sertifikat Bebas Visa (Visa Waiver)*
-Begitu disetujui oleh pihak Kedutaan Jepang, sertifikat resmi Visa Waiver akan langsung kami serahkan kepada Kakak via WhatsApp / Email.
-
-🙏 *Catatan Penting:*
-• Pastikan nomor WhatsApp Kakak selalu aktif agar tim kami dapat segera terhubung.
-
-Terima kasih atas kepercayaannya bersama Mapah Trip! 🇯🇵
-
-*Mapah Trip*
-_Spesialis Pengajuan Visa Jepang Resmi_`
+Terima kasih! ✨
+*Tim MapahTrip*`
 :
 `Halo Kak *${namaPendaftar}*! 👋🇯🇵
 
