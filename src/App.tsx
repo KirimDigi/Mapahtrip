@@ -423,8 +423,12 @@ export function App() {
     return () => window.removeEventListener('mapahtrip_wa_sent', handleWASent);
   }, []);
 
-  // Fungsi reload otomatis data pengajuan langsung dari Supabase Database saat ada pendaftar baru
-  const reloadLivePengajuan = async () => {
+  // Fungsi reload otomatis data pengajuan langsung dari Supabase Database (dilengkapi throttling hemat egress)
+  let lastReloadTime = 0;
+  const reloadLivePengajuan = async (force = false) => {
+    const now = Date.now();
+    if (!force && now - lastReloadTime < 15000) return; // Mencegah multiple download serentak dalam rentang 15 detik
+    lastReloadTime = now;
     try {
       const liveData = await fetchAllPengajuanFromDB();
       if (liveData && liveData.length > 0) {
@@ -435,7 +439,7 @@ export function App() {
     }
   };
 
-  // Dengarkan event storage & custom event agar saat pemohon mendaftar di tab pelanggan, tab staf & mitra langsung terupdate & reload otomatis
+  // Dengarkan event storage & custom event agar saat pemohon mendaftar di tab pelanggan, tab staf & mitra langsung terupdate
   useEffect(() => {
     const handleStorageChange = () => {
       try {
@@ -445,7 +449,6 @@ export function App() {
           setPengajuanList((prev) => deduplicatePengajuanList([...locals, ...prev]));
         }
       } catch {}
-      reloadLivePengajuan();
     };
 
     // Listener custom event lokal saat pendaftaran baru disubmit di sesi ini
@@ -462,7 +465,6 @@ export function App() {
           waktu: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
         });
       }
-      reloadLivePengajuan();
     };
 
     const handleLocalApplicantUpdated = (e: any) => {
@@ -479,7 +481,8 @@ export function App() {
     window.addEventListener('mapahtrip:new_applicant', handleLocalNewApplicant);
     window.addEventListener('mapahtrip:pengajuan-updated', handleLocalApplicantUpdated);
 
-    // Supabase Realtime Channel: Mendengarkan perubahan data langsung dari cloud (otomatis reload database saat ada pendaftar baru)
+    // Supabase Realtime Channel: Efisien & Hemat Egress
+    // Menerima langsung baris pemohon yang bertambah (INSERT) atau berubah (UPDATE) tanpa perlu mendownload ulang 300+ data
     const channel = supabase
       .channel('mapahtrip_realtime_pengajuan_channel')
       .on(
@@ -499,10 +502,9 @@ export function App() {
               waktu: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
             });
           } catch (e) {
-            console.warn('[Realtime] Gagal memetakan pendaftar baru:', e);
+            console.warn('[Realtime] Gagal memetakan pendaftar baru, fallback reload:', e);
+            reloadLivePengajuan(true);
           }
-          // Otomatis reload data penuh dari database
-          reloadLivePengajuan();
         }
       )
       .on(
@@ -516,10 +518,9 @@ export function App() {
               prev.map((item) => (String(item.id) === String(updated.id) ? { ...item, ...updated } : item))
             );
           } catch (e) {
-            console.warn('[Realtime] Gagal memetakan update pendaftar:', e);
+            console.warn('[Realtime] Gagal memetakan update pendaftar, fallback reload:', e);
+            reloadLivePengajuan(true);
           }
-          // Otomatis reload data penuh dari database
-          reloadLivePengajuan();
         }
       )
       .subscribe((status) => {
